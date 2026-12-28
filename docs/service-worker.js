@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/3.6.3/workbox-sw.js");
 
 importScripts(
-  "/precache-manifest.455ee12fb383b9d63a91b2d2690d5e54.js"
+  "/precache-manifest.714499192c570c29e73135732b4824e7.js"
 );
 
 workbox.clientsClaim();
