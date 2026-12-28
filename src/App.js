@@ -1,74 +1,59 @@
-import React, { Component } from 'react';
-import { BrowserRouter as Router, Route, Switch, Link } from "react-router-dom";
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Link, NavLink, Redirect, Route, Switch, useLocation } from 'react-router-dom';
 
-import {Row, Column} from "./Components";
-import Home from "./Screens/Home"
-import Blog from "./Screens/Blog"
-import Reads from "./Screens/Reads"
-import BlogDetail from "./Screens/BlogDetail"
-import {Container, Header, Menu} from "semantic-ui-react";
+import entries from './Data/content.json';
+import site from './Data/site.json';
+import Home from './Screens/Home';
+import List from './Screens/List';
+import NotFound from './Screens/NotFound';
 
-const links = [
-    {
-        url: "https://github.com/vaibsharma",
-        text: "Github",
-        external: true
-    },
-    {
-        url: "https://linkedin.com/in/vaibsharma",
-        text: "Linkedin",
-        external: true
-    },
-    {
-        url: "/blog",
-        text: "Blogs",
-        external: false
-    },
-    {
-        url: "/reads",
-        text: "Reads",
-        external: false
-    }
-];
+// The Markdown renderer is large, so only entry pages load it.
+const Entry = lazy(() => import('./Screens/Entry'));
 
-export default class App extends Component {
-  render() {
-    return (
-      <Router>
-          <Container style={styles.container}>
-              <Row textAlign={'center'} style={{paddingTop: '2em'}}>
-                  <Column>
-                      <Header as='h1'><Link to="/" style={{color: 'inherit', textDecoration: 'none'}}>Vaibhav Sharma</Link></Header>
-                  </Column>
-                  <Column>
-                      <Menu compact>
-                          {links.map(({url, text, external}, key) => (
-                              <Menu.Item key={key}>
-                                  {external ? (
-                                    <a href={url} target="_blank" rel="noopener noreferrer">{text}</a>
-                                  ) : (
-                                    <Link to={url}>{text}</Link>
-                                  )}
-                              </Menu.Item>
-                          ))}
-                      </Menu>
-                  </Column>
-              </Row>
-            <Switch>
-          <Route exact path={"/blog"} component={Blog} />
-          <Route path={"/blog/:slug"} component={BlogDetail} />
-          <Route path={"/reads"} component={Reads} />
-          <Route exact path={"/"} component={Home} />
-        </Switch>
-          </Container>
-      </Router>
-    );
-  }
+const sections = Object.keys(site.sections);
+
+function ScrollToTop() {
+    const { pathname } = useLocation();
+    // Braces matter: newer browsers return a promise here, which React would treat as a cleanup function.
+    useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+    return null;
 }
 
-const styles = {
-    container : {
-        marginLeft: '2em',
-        marginRight: '2em',
-    }
-};
+function EntryRoute({ match }) {
+    const { section, slug } = match.params;
+    const entry = entries.find((item) => item.section === section && item.slug === slug && !item.external);
+    return entry ? <Entry entry={entry} /> : <NotFound />;
+}
+
+export default function App() {
+    return (
+        <BrowserRouter>
+            <ScrollToTop />
+            <a className="skip" href="#main">Skip to content</a>
+            <header className="site-header">
+                <Link className="site-name" to="/">{site.name}</Link>
+                <nav aria-label="Main">
+                    {sections.map((key) => (
+                        <NavLink key={key} to={`/${key}/`}>{site.sections[key].title}</NavLink>
+                    ))}
+                    <a href="https://github.com/vaibsharma">GitHub</a>
+                    <a href="https://linkedin.com/in/vaibsharma">LinkedIn</a>
+                </nav>
+            </header>
+            <main id="main">
+                <Suspense fallback={null}>
+                    <Switch>
+                        <Route exact path="/" component={Home} />
+                        <Redirect from="/blog" to="/" />
+                        <Redirect from="/reads" to="/notes/" />
+                        {sections.map((key) => (
+                            <Route exact key={key} path={`/${key}`} render={() => <List section={key} />} />
+                        ))}
+                        <Route exact path={`/:section(${sections.join('|')})/:slug`} component={EntryRoute} />
+                        <Route component={NotFound} />
+                    </Switch>
+                </Suspense>
+            </main>
+        </BrowserRouter>
+    );
+}

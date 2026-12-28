@@ -1,0 +1,16 @@
+{
+  "name": "Vaibhav Sharma",
+  "url": "https://vaibsharma.co.in",
+  "title": "Vaibhav Sharma | Infrastructure and AI inference",
+  "description": "Software engineer at Uber. I build infrastructure, and I'm moving into AI inference. Based in Bengaluru, India.",
+  "sections": {
+    "lab": {
+      "title": "Lab",
+      "intro": "Things I'm building and testing."
+    },
+    "notes": {
+      "title": "Notes",
+      "intro": "Short notes from what I'm learning, and what I'm reading."
+    }
+  }
+}
