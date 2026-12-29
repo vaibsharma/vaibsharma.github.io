@@ -41,9 +41,15 @@ it('shows a not found page for unknown addresses', () => {
     expect(root.textContent).toContain('Page not found');
 });
 
+it('shows all 100 days', () => {
+    visit('/days/');
+    expect(root.querySelectorAll('.day')).toHaveLength(100);
+    expect(root.querySelectorAll('.plan ol > li')).toHaveLength(100);
+});
+
 it('moves between pages from the menu', () => {
     visit('/');
-    ['/lab/', '/notes/'].forEach((path) => {
+    ['/days/', '/lab/', '/notes/'].forEach((path) => {
         const link = root.querySelector(`nav a[href="${path}"]`);
         act(() => { link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 })); });
         expect(window.location.pathname).toBe(path);

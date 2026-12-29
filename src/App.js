@@ -3,6 +3,7 @@ import { BrowserRouter, Link, NavLink, Redirect, Route, Switch, useLocation } fr
 
 import entries from './Data/content.json';
 import site from './Data/site.json';
+import Days from './Screens/Days';
 import Home from './Screens/Home';
 import List from './Screens/List';
 import NotFound from './Screens/NotFound';
@@ -34,7 +35,7 @@ export default function App() {
                 <Link className="site-name" to="/">{site.name}</Link>
                 <nav aria-label="Main">
                     {sections.map((key) => (
-                        <NavLink key={key} to={`/${key}/`}>{site.sections[key].title}</NavLink>
+                        <NavLink key={key} to={`/${key}/`}>{site.sections[key].nav || site.sections[key].title}</NavLink>
                     ))}
                     <a href="https://github.com/vaibsharma">GitHub</a>
                     <a href="https://linkedin.com/in/vaibsharma">LinkedIn</a>
@@ -47,7 +48,7 @@ export default function App() {
                         <Redirect from="/blog" to="/" />
                         <Redirect from="/reads" to="/notes/" />
                         {sections.map((key) => (
-                            <Route exact key={key} path={`/${key}`} render={() => <List section={key} />} />
+                            <Route exact key={key} path={`/${key}`} render={() => (key === 'days' ? <Days /> : <List section={key} />)} />
                         ))}
                         <Route exact path={`/:section(${sections.join('|')})/:slug`} component={EntryRoute} />
                         <Route component={NotFound} />

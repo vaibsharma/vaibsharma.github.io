@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Neural nets from scratch",
+    "folder": "00-classical-ml",
+    "goal": "A tiny autograd engine and a network trained with it",
+    "topics": ["Why inference, and the plan for 100 days", "Vectors, matrices, and shapes in NumPy", "Matrix multiplication and what it costs", "Derivatives and gradients", "Linear regression by hand", "Gradient descent", "Logistic regression and cross-entropy", "A single neuron", "Activation functions", "A two-layer network, forward pass", "The chain rule and computation graphs", "Backpropagation by hand", "Autograd: a value that remembers its history", "Autograd: the backward pass", "Neurons, layers, and an MLP on my autograd", "Weight initialization", "Mini-batches and learning rates", "Overfitting and regularization", "Training on MNIST", "Build: finish and explain my autograd engine"]
+  },
+  {
+    "name": "Deep learning in PyTorch",
+    "folder": "02-pytorch",
+    "goal": "A training loop I can debug, and a small image model",
+    "topics": ["Tensors, dtypes, and devices", "Strides, views, and memory layout", "Autograd in PyTorch", "nn.Module from the inside", "Datasets and data loaders", "A clean training loop", "SGD, momentum, and Adam", "Learning rate schedules", "Batch norm and layer norm", "Dropout and weight decay", "Convolutions", "A small CNN on CIFAR-10", "Residual connections", "Transfer learning", "Debugging a model that won't learn", "Mixed precision", "Saving and loading checkpoints", "Profiling a training step", "torch.compile", "Build: train, profile, and speed up an image model"]
+  },
+  {
+    "name": "Transformers",
+    "folder": "05-transformers",
+    "goal": "A small GPT I wrote and trained",
+    "topics": ["Language modeling with bigrams", "Embeddings", "Byte-pair encoding", "Writing a tokenizer", "Why attention", "Scaled dot-product attention", "Causal masking", "Multi-head attention", "Positional encodings", "Rotary embeddings", "The feed-forward layer", "A full transformer block", "Assembling a GPT", "Counting parameters and memory", "Preparing a small text dataset", "Training my GPT", "Reading the loss curve", "Sampling: temperature, top-k, and top-p", "Reading Attention Is All You Need", "Build: publish my small GPT"]
+  },
+  {
+    "name": "LLMs in practice",
+    "folder": "06-llms",
+    "goal": "A fine-tuned model, a RAG app, and evals for both",
+    "topics": ["Running an open model locally", "Reading a model config and its weights", "Chat templates and special tokens", "Scaling laws", "Pretraining, SFT, and preference tuning", "LoRA, explained", "Preparing a fine-tuning dataset", "Fine-tuning with LoRA", "QLoRA and fitting on one GPU", "Preference tuning with DPO", "Evals: what to measure", "Writing a small eval set", "LLM as a judge, and its limits", "Embeddings for search", "Chunking and retrieval", "A small RAG app", "Reranking and measuring retrieval", "Structured output", "Tool use and a simple agent loop", "Build: evaluate the fine-tune and the RAG app"]
+  },
+  {
+    "name": "Inference",
+    "folder": "06-llms",
+    "goal": "An LLM served on Kubernetes, with measured latency and throughput",
+    "topics": ["What happens when a prompt arrives: prefill and decode", "Time to first token and tokens per second", "A simple server with no batching", "The KV cache", "Adding a KV cache to my GPT", "How much memory a model needs to serve", "Memory bandwidth, and why decode is slow", "Static and continuous batching", "PagedAttention", "First run with vLLM", "Load testing an LLM server", "Quantization basics", "Serving a quantized model", "Speculative decoding", "Prefix caching", "Splitting a model across GPUs", "vLLM on Kubernetes", "Autoscaling and GPU metrics", "Cost per million tokens", "Build: the full serving benchmark, and what I learned"]
+  }
+]

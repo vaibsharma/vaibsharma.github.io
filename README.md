@@ -2,6 +2,24 @@
 
 My portfolio: work history, experiments, and notes. A React app, published by GitHub Pages from `docs/` on `master`.
 
+## 100 Days to Inference
+
+Each day is a folder in the [ml-learning](https://github.com/vaibsharma/ml-learning) repo, with the post in `README.md` and that day's code beside it. The copies in `content/days` are generated, so edit the originals.
+
+```sh
+npm run day           # creates the next day's folder in ml-learning
+npm start             # previews it, drafts included
+npm run day:publish   # pushes the day to ml-learning, then builds and pushes this site
+```
+
+- Write the post and a one-sentence `summary` before publishing. Publishing stops if either is missing.
+- Publish with this repo on `master` and ml-learning on `main`. This repo can't have other uncommitted changes. In ml-learning, only the day folders are committed.
+- If you miss a date, run `npm run day` when you're back. The day number carries on from the last post.
+- To correct an old post, edit it in ml-learning and run `npm run day:publish` again.
+- Images and links can point to files in the day's folder, and `$x^2$` shows an equation. For a large one, put `$$` on its own line above and below it. Write a dollar amount as `\$5`.
+- The topics are in `src/Data/days.json`. Each post can use its own title.
+- ml-learning is expected next to this repo. Set `ML_LEARNING_DIR` if it's somewhere else.
+
 ## Add an entry
 
 Create a Markdown file in `content/lab` or `content/notes`. The file name becomes the address: `content/notes/my-note.md` is published at `/notes/my-note/`.
