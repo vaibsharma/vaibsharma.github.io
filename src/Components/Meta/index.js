@@ -6,10 +6,11 @@ const formatDate = (date) =>
     new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export default function Meta({ entry }) {
-    const { date, status, draft, external, tags } = entry;
+    const { day, date, status, draft, external, tags } = entry;
     return (
         <p className="meta">
             {draft && <span className="status is-draft">Draft</span>}
+            {day && <span>Day {day}</span>}
             {status && <span className={`status is-${status}`}>{statusLabels[status]}</span>}
             {date && <time dateTime={date}>{formatDate(date)}</time>}
             {external && <span>{new URL(external).hostname}</span>}

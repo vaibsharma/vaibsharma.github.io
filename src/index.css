@@ -142,6 +142,30 @@ nav a:hover, nav a.active { color: var(--ink); text-decoration: underline; }
 .trace-detail ul { list-style: disc; margin: 0.5rem 0; padding-left: 1.125rem; }
 .trace-detail li { margin: 0.25rem 0; }
 
+/* 100 days */
+.days, .days-row { list-style: none; margin: 0; padding: 0; }
+.days { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
+.days > li {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+}
+.days-row { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.day { display: block; height: 1.5rem; border: 1px solid var(--line); border-radius: 2px; }
+a.day { background: var(--span); border-color: var(--span); }
+a.day.is-latest { background: var(--running); border-color: var(--running); }
+.days-intro { margin-top: 0.5rem; }
+.plan { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.plan summary { cursor: pointer; font-weight: 600; }
+.plan p { margin-top: 0.5rem; }
+.plan ol { padding-left: 2.5rem; }
+h2 + .plan { margin-top: 1.5rem; }
+.day-nav { justify-content: space-between; max-width: 42rem; margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.day-nav .next { margin-left: auto; text-align: right; }
+
 /* Lists */
 .page-header { margin: 3rem 0; max-width: 42rem; }
 .page-header h1 { margin: 0.25rem 0 0.75rem; }
@@ -173,7 +197,7 @@ nav a:hover, nav a.active { color: var(--ink); text-decoration: underline; }
 .prose code { font: 0.875em var(--mono); background: var(--panel); padding: 0.125em 0.3em; border-radius: 3px; }
 .prose pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--panel); border-radius: 4px; line-height: 1.55; }
 .prose pre code { padding: 0; background: none; }
-.table-wrap { overflow-x: auto; }
+.table-wrap, .prose .math-display { overflow-x: auto; overflow-y: hidden; }
 .prose table { width: 100%; border-collapse: collapse; }
 .prose th, .prose td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .hljs-comment, .hljs-quote { color: var(--muted); }
@@ -185,6 +209,8 @@ nav a:hover, nav a.active { color: var(--ink); text-decoration: underline; }
   nav { gap: 0.25rem 1rem; font-size: 1rem; }
   .intro { grid-template-columns: 1fr; margin-top: 1.5rem; }
   .intro img { grid-row: 1; width: 6rem; height: 6rem; }
+  .days > li { grid-template-columns: 1fr; }
+  .days-row { gap: 2px; }
   .trace-axis { display: block; }
   .century { display: none; }
   .trace button { grid-template-columns: 1fr auto; gap: 0 1rem; padding-top: 0.625rem; }

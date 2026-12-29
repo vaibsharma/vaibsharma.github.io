@@ -18,11 +18,14 @@ const readEntry = (section, name) => {
     const file = path.join('content', section, name);
     const { data, content } = matter(fs.readFileSync(path.join(root, file), 'utf8'));
 
-    if (!data.title || !data.summary) fail(file, 'needs a title and a summary');
+    if (!data.title || (!data.summary && !data.draft)) fail(file, 'needs a title and a summary');
     if (!data.external && !data.date) fail(file, 'needs a date');
     if (section === 'lab' && !statuses.includes(data.status)) {
         fail(file, `status must be one of: ${statuses.join(', ')}`);
     }
+
+    const slug = name.replace(/\.md$/, '');
+    if (section === 'days' && !/^day-\d{3}$/.test(slug)) fail(file, 'must be named like day-001.md');
 
     const date = data.date ? new Date(data.date) : null;
     if (date && isNaN(date)) fail(file, 'date must look like 2026-01-31');
@@ -30,7 +33,8 @@ const readEntry = (section, name) => {
     return {
         ...data,
         section,
-        slug: name.replace(/\.md$/, ''),
+        slug,
+        ...(section === 'days' && { day: Number(slug.slice(4)) }),
         date: date && date.toISOString().slice(0, 10),
         tags: data.tags || [],
         body: content.trim()

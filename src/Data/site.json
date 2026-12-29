@@ -4,6 +4,11 @@
   "title": "Vaibhav Sharma | Infrastructure and AI inference",
   "description": "Software engineer at Uber. I build infrastructure, and I'm moving into AI inference. Based in Bengaluru, India.",
   "sections": {
+    "days": {
+      "title": "100 Days to Inference",
+      "nav": "100 Days",
+      "intro": "One post a day, from a single neuron to serving an LLM."
+    },
     "lab": {
       "title": "Lab",
       "intro": "Things I'm building and testing."

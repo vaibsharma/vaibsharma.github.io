@@ -7,18 +7,23 @@
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "highlight.js": "^10.7.3",
+    "katex": "^0.13.24",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
     "react-markdown": "^6.0.3",
     "react-router-dom": "^5.0.0",
     "react-scripts": "2.1.8",
-    "remark-gfm": "^1.0.0"
+    "rehype-katex": "^5.0.0",
+    "remark-gfm": "^1.0.0",
+    "remark-math": "^4.0.0"
   },
   "scripts": {
-    "start": "node scripts/content.js --drafts && NODE_OPTIONS=--openssl-legacy-provider react-scripts start",
+    "start": "node scripts/day.js sync && node scripts/content.js --drafts && NODE_OPTIONS=--openssl-legacy-provider react-scripts start",
     "test": "node scripts/content.js && react-scripts test --env=jsdom",
     "build": "node scripts/content.js && NODE_OPTIONS=--openssl-legacy-provider react-scripts build && node scripts/pages.js",
-    "build:docs": "npm run build && rm -rf docs && cp -R build docs"
+    "build:docs": "npm run build && rm -rf docs && cp -R build docs",
+    "day": "node scripts/day.js",
+    "day:publish": "node scripts/day.js publish"
   },
   "eslintConfig": {
     "extends": "react-app"

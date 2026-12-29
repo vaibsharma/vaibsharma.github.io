@@ -1,11 +1,16 @@
 import React from 'react';
 
+import { Link } from 'react-router-dom';
+
+import Days, { days, TOTAL } from '../../Components/Days';
 import EntryList from '../../Components/EntryList';
 import Trace from '../../Components/Trace';
 import useTitle from '../../Components/useTitle';
 import { career } from '../../Data/career';
 import entries from '../../Data/content.json';
 import profile from '../../Images/profile.jpeg';
+
+const others = entries.filter((entry) => entry.section !== 'days');
 
 export default function Home() {
     useTitle();
@@ -38,8 +43,17 @@ export default function Home() {
             </section>
 
             <section>
+                <h2><Link to="/days/">100 Days to Inference</Link></h2>
+                <p className="days-intro">
+                    One post a day, from a single neuron to serving an LLM. {days.length} of {TOTAL} published.
+                </p>
+                <Days />
+                {days.length > 0 && <EntryList entries={days.slice(0, 1)} />}
+            </section>
+
+            <section>
                 <h2>Learning and building</h2>
-                <EntryList entries={entries.slice(0, 4)} />
+                <EntryList entries={others.slice(0, 4)} />
             </section>
         </>
     );
